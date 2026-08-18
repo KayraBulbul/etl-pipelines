@@ -12,4 +12,4 @@ def transform(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def load(clean_data: pd.DataFrame, engine: sqlalchemy.Engine) -> None:
-    pass
+    clean_data.to_sql(name="cleaned_data", con=engine, if_exists="append", index=False)
